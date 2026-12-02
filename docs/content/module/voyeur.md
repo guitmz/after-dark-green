@@ -31,7 +31,7 @@ Extract module contents into site `themes` directory:
 ```sh
 ├── static
 └── themes
-    ├── after-dark
+    ├── after-dark-green
     └── voyeur
 ```
 
@@ -40,8 +40,8 @@ Specify module in site config:
 {{< highlight toml "linenos=inline,linenostart=6" >}}
 # Controls default theme and theme components
 theme = [
-  "voyeur", # sequence before "after-dark"
-  "after-dark"
+  "voyeur", # sequence before "after-dark-green"
+  "after-dark-green"
 ]
 {{< /highlight >}}
 

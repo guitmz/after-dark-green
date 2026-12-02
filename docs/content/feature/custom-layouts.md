@@ -29,7 +29,7 @@ Combined with {{< external href="https://gohugo.io/templates/lookup-order/" text
 Here's the template used to display an individual page in After Dark:
 
 {{< highlight go-html-template >}}
-{{< include "themes/after-dark/layouts/_default/single.html" >}}
+{{< include "themes/after-dark-green/layouts/_default/single.html" >}}
 {{< /highlight >}}
 
 There's not much to it. Most of the code is inherited from another template, giving a clear picture of the page structure and making modifications trivial.
@@ -60,8 +60,8 @@ If the files don't exist yet, copy them from theme defaults:
 
 ```sh
 $ mkdir -p layouts/audiobook
-$ cp themes/after-dark/layouts/_default/list.html layouts/audiobook
-$ cp themes/after-dark/layouts/_default/single.html layouts/audiobook
+$ cp themes/after-dark-green/layouts/_default/list.html layouts/audiobook
+$ cp themes/after-dark-green/layouts/_default/single.html layouts/audiobook
 ```
 
 Resulting in the following `layouts` tree structure:
@@ -81,5 +81,5 @@ Adjust `list.html` and `single.html` layouts and use [Custom Styles](../custom-s
 - {{< external "devdocs.io" />}} for a comprehensive HTML and CSS reference
 - {{< external "https://internetingishard.com" />}} learn HTML & CSS for free
 - {{< external "https://inclusive-components.design" />}} for design pattern ideas
-- {{< external "https://diveintohtml5.info" >}} background behind HTML5
+- {{< external "https://diveintohtml5.info" />}} background behind HTML5
 - {{< external "https://gsnedders.html5.org/outliner/" />}} test your HTML document outline

@@ -11,7 +11,7 @@ After Dark membuat permintaan <abbr title="Just-In-Time">JIT</abbr> untuk bebera
 Ambil [Code Highlighter](../code-highlighter) stylesheet sebagai contoh:
 
 {{< highlight css >}}
-{{< include "themes/after-dark/static/css/syntax.css" >}}
+{{< include "themes/after-dark-green/static/css/syntax.css" >}}
 {{< /highlight >}}
 
 Kode stylesheet yang ditunjukkan diatas itu sendiri disorot menggunakan permintaan JIT. Konfirmasikan dengan melihat permintaan jaringan untuk halaman ini dan amati permintaan`fetch` untuk file `syntax.css` seperti yang digambarkan sebagai berikut:

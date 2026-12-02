@@ -9,7 +9,7 @@ features = ["code highlighter", "snippets", "related content", "grid", "cell"]
 After Dark ships with an 169B optimized[^1] SVG favicon embedded into every page:
 
 {{< highlight html >}}
-{{< include "themes/after-dark/layouts/partials/head/favicon.html" >}}
+{{< include "themes/after-dark-green/layouts/partials/head/favicon.html" >}}
 {{< /highlight >}}
 
 The favicon is a black-colored oblique triangle in the shape of a tepee as shown[^2] on the [Online Help](../online-help) [Overview](/). The center of the triangle uses negative space to give the illusion of a second equilateral triangle in the shape of a pyramid, or open fire, contained within.
@@ -64,7 +64,7 @@ If the file doesn't exist yet, copy it from the theme default:
 
 ```sh
 $ mkdir -p layouts/partials/head
-$ cp themes/after-dark/layouts/partials/head/favicon.html layouts/partials/head
+$ cp themes/after-dark-green/layouts/partials/head/favicon.html layouts/partials/head
 ```
 
 If optimizing for platform experiences do so from within `favicon.html`:

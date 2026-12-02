@@ -9,7 +9,7 @@ feature = ["code highlighter", "snippets"]
 After Dark menggunakan {{< external href="https://gohugo.io/hugo-pipes/" text="Hugo Pipes" />}} untuk mengaktifkan kostomisasi gaya tema menggunakan CSS. Jika tidak diubah gaya khusus berikut disediakan secara standart:
 
 {{< highlight css "linenos=inline" >}}
-{{< include "themes/after-dark/assets/css/custom.css" >}}
+{{< include "themes/after-dark-green/assets/css/custom.css" >}}
 {{< /highlight >}}
 
 Sesuaikan dari `custom.css` di situs `assets/css` direktori:
@@ -26,7 +26,7 @@ Jika file belum ada, salinlah dari tema standart:
 
 ```sh
 $ mkdir -p assets/css
-$ cp themes/after-dark/assets/css/custom.css assets/css
+$ cp themes/after-dark-green/assets/css/custom.css assets/css
 ```
 
 Kemudian buka file dan mulailah mengedit, atau menghapusnya untuk mengembalikan ke bentuk standart.

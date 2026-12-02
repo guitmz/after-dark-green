@@ -13,13 +13,13 @@ Take for example the included [Button Group](/shortcode/button-group) shortcode 
 First the partial:
 
 {{< highlight go-html-template >}}
-{{< include "themes/after-dark/layouts/partials/components/buttongroup.html" >}}
+{{< include "themes/after-dark-green/layouts/partials/components/buttongroup.html" >}}
 {{< /highlight >}}
 
 Now the shortcode:
 
 {{< highlight go-html-template >}}
-{{< include "themes/after-dark/layouts/shortcodes/hackcss-buttongroup.html" >}}
+{{< include "themes/after-dark-green/layouts/shortcodes/hackcss-buttongroup.html" >}}
 {{< /highlight >}}
 
 Notice how the shortcode serves only to collect input and call the partial, which contains all markup and display logic. This delegation of responsibility is the abstraction that enables reuse between content and template.

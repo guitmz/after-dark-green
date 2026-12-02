@@ -9,7 +9,7 @@ features = ["code highlighter", "snippets"]
 After Dark uses {{< external href="https://gohugo.io/hugo-pipes/" text="Hugo Pipes" />}} to enable customization of theme styles using CSS. Left unmodified the following custom styles are provided by default:
 
 {{< highlight css "linenos=inline" >}}
-{{< include "themes/after-dark/assets/css/custom.css" >}}
+{{< include "themes/after-dark-green/assets/css/custom.css" >}}
 {{< /highlight >}}
 
 Adjust them from `custom.css` in the site `assets/css` directory:
@@ -26,7 +26,7 @@ If the file doesn't exist yet, copy it from the theme default:
 
 ```sh
 $ mkdir -p assets/css
-$ cp themes/after-dark/assets/css/custom.css assets/css
+$ cp themes/after-dark-green/assets/css/custom.css assets/css
 ```
 
 Then open the file and begin editing, or remove it to restore default styles.

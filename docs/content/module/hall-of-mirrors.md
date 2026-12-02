@@ -33,7 +33,7 @@ Extract module contents into site `themes` directory:
 ```sh
 ├── static
 └── themes
-    ├── after-dark
+    ├── after-dark-green
     └── hall-of-mirrors
 ```
 
@@ -42,8 +42,8 @@ Specify module in site config:
 {{< highlight toml "linenos=inline,linenostart=6" >}}
 # Controls default theme and theme components
 theme = [
-  "hall-of-mirrors", # sequence before "after-dark"
-  "after-dark"
+  "hall-of-mirrors", # sequence before "after-dark-green"
+  "after-dark-green"
 ]
 {{< /highlight >}}
 

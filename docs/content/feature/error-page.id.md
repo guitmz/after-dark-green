@@ -27,7 +27,7 @@ Sesuaikan itu dari `404.html` di situs `content` direktori:
 Jika file belum ada, salinlah dari tema standart:
 
 ```sh
-$ cp themes/after-dark/content/404.html content
+$ cp themes/after-dark-green/content/404.html content
 ```
 
 Konfigurasikan server web anda untuk mengarahkan ulang ke `404.html` ketika halaman tidak dapat ditemukan untuk menggunakannya. Gabungkan dengan [Voyeur Module](/module/voyeur) untuk membantu membuat {{< external href="https://gohugo.io/content-management/urls/#aliases" text="Page Aliases" />}}.

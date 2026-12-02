@@ -50,7 +50,7 @@ Extract module contents into site themes directory:
 ```
 ├── static
 └── themes
-    ├── after-dark
+    ├── after-dark-green
     └── toxic-swamp
 ```
 
@@ -68,8 +68,8 @@ Specify module in site config:
 {{< highlight toml "linenos=inline,linenostart=6" >}}
 # Controls default theme and theme components
 theme = [
-  "toxic-swamp", # sequence before "after-dark"
-  "after-dark"
+  "toxic-swamp", # sequence before "after-dark-green"
+  "after-dark-green"
 ]
 {{< /highlight >}}
 

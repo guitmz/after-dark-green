@@ -11,7 +11,7 @@ After Dark makes <abbr title="Just-In-Time">JIT</abbr> requests for some externa
 Take the [Code Highlighter](../code-highlighter) stylesheet for example:
 
 {{< highlight css >}}
-{{< include "themes/after-dark/static/css/syntax.css" >}}
+{{< include "themes/after-dark-green/static/css/syntax.css" >}}
 {{< /highlight >}}
 
 The stylesheet code shown above is itself highlighted using a JIT request. Confirm by viewing the network requests for this page and observe the `fetch` request for the `syntax.css` file as depicted here:
