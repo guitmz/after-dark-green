@@ -13,13 +13,13 @@ Ambil contoh yang termasuk [Button Group](/shortcode/button-group) kode pendek y
 Pertama, Parsial:
 
 {{< highlight go-html-template >}}
-{{< include "themes/after-dark/layouts/partials/components/buttongroup.html" >}}
+{{< include "themes/after-dark-green/layouts/partials/components/buttongroup.html" >}}
 {{< /highlight >}}
 
 Kemudian shortcode:
 
 {{< highlight go-html-template >}}
-{{< include "themes/after-dark/layouts/shortcodes/hackcss-buttongroup.html" >}}
+{{< include "themes/after-dark-green/layouts/shortcodes/hackcss-buttongroup.html" >}}
 {{< /highlight >}}
 
 Perhatikan bagaimana shortcode hanya berfungsi untuk mengumpulkan input dan memanggil parsial, yang berisi semua markup dan logika tambahan. Pelimpahan tanggungjawab ini adalah abstraksi yang memungkinkan penggunaan kembali antara konten dan templat.

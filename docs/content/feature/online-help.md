@@ -6,28 +6,8 @@ tags = ["scripts", "security", "networking"]
 features = ["related content", "code highlighter", "snippets"]
 +++
 
-After Dark includes an extensive online help manual and example website.
+From your site directory run the following and open http://localhost:1414.
 
-View help docs locally by navigating to http://localhost:1414 following a [Quick Install](../quick-install) or after running the [Upgrade Script](../upgrade-script). Internet connection not required.
-
-If help is not running you may start it anytime via script:
-
-{{< hackcss-alert >}}
-{{< highlight sh >}}
-cd flying-toasters && \
-./themes/after-dark/bin/help
-{{< /highlight >}}
-{{< /hackcss-alert >}}
-
-Or simply create an alias and serve docs with live-reload:
-
-{{< hackcss-alert >}}
-{{< highlight sh >}}
-alias hs='hugo serve --navigateToChanged' && \
-hs --port 1414 --source themes/after-dark/docs
-{{< /highlight >}}
-{{< /hackcss-alert >}}
-
-Help is included within the After Dark source code. So each new release will include the latest help docs, specific to that particular version.
-
-Upgrade to get the latest updates using the [Upgrade Script](../upgrade-script/).
+```sh
+hugo server --source themes/after-dark-green/docs --port 1414
+```

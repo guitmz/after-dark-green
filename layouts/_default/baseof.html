@@ -4,7 +4,6 @@
     {{ partial "meta/content-security-policy.html" . }}
     <meta name="generator" content="Hugo {{ hugo.Version }}">
     <meta charset="utf-8">
-    <script src="https://use.fontawesome.com/0ae8a400c3.js"></script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{{ block "title" . }}{{ .Title }} | {{ .Site.Title }}{{ end }}</title>
     <meta name="description" content="{{ with .Description }}{{ . }}{{ else }}{{ if .IsPage }}{{ .Summary }}{{ else }}{{ with .Site.Params.description }}{{ . }}{{ end }}{{ end }}{{ end }}">
@@ -23,14 +22,10 @@
       {{ partial "meta/verifications.html" . }}
     {{ end }}
     {{ partial "meta/http-referrer.html" . }}
-    {{ $import := resources.Get "/js/vendor/fetch-inject.min.js" }}
-    {{ $baseof := resources.Get "/js/baseof.js" | resources.ExecuteAsTemplate "baseof.js" . }}
-    <script integrity="{{ ($import | resources.Fingerprint "sha512").Data.Integrity }}">
-      {{- $import.Content | safeJS -}}
-    </script>
-    <script integrity="{{ ($baseof | resources.Fingerprint "sha512").Data.Integrity }}">
-      {{- $baseof.Content | safeJS -}}
-    </script>
+    {{ $import := resources.Get "js/vendor/fetch-inject.min.js" | fingerprint }}
+    {{ $lazysizes := resources.Get "js/vendor/lazysizes.min.js" | fingerprint }}
+    <script src="{{ $import.RelPermalink }}" integrity="{{ $import.Data.Integrity }}"></script>
+    <script defer src="{{ $lazysizes.RelPermalink }}" integrity="{{ $lazysizes.Data.Integrity }}"></script>
     {{ partial "head/modules.html" . }}
     {{ with .OutputFormats.Get "rss" }}
       {{ printf "<link rel=\"%s\" type=\"%s\" href=\"%s\" title=\"%s\">" .Rel .MediaType.Type .Permalink $.Site.Title | safeHTML }}
@@ -46,10 +41,7 @@
     {{ partial "global-styles.html" . }}
     {{ $highlights := findRE "class\\s*?=\\s*?\".*?\\bhighlight\\b.*?\"|class\\s*?=\\s*?highlight\\b" .Content }}
     {{ if ge (len $highlights) 1 }}
-      <script integrity="sha512-ISTAV0GadOIz/NXXHOS+eCM0ysXVVHhQTlvA6LJxz/DeA5yIxm0Vqf5IE+WH0yuuXkayAKtoZkQ326nch5f/fg==">fetchInject([{{ "/css/syntax.css" | relURL }}]);</script>
-      <noscript>
-        <link href="{{ "/css/syntax.css" | relURL }}" rel="stylesheet">
-      </noscript>
+      <link href="{{ "css/syntax.css" | relURL }}" rel="stylesheet">
     {{ end }}
   </head>
   {{ $hackcss_disabled := .Site.Params.hackcss.disabled | default false }}
@@ -67,11 +59,5 @@
         {{ partial "modules/toxic-swamp/toolbar.html" dict }}
       {{ end }}
     {{ end }}
-    <script>fetchInject([
-        "https://cdn.jsdelivr.net/npm/baffle@0.3.6/dist/baffle.min.js"
-      ]).then(() => {
-        baffle(document.querySelector('h1')).start().reveal(1500);
-      })
-    </script>
   </body>
 </html>

@@ -33,14 +33,14 @@ Or combine with the {{% external href="https://gohugo.io/content-management/synt
 
 ```html
 {{</* highlight css */>}}
-{{</* include file="themes/after-dark/static/css/syntax.css" */>}}
+{{</* include file="themes/after-dark-green/static/css/syntax.css" */>}}
 {{</* /highlight */>}}
 ```
 
 To see the CSS used to display the highlighter highlighting highlighted:
 
 {{< highlight css >}}
-{{< include type="source" file="themes/after-dark/static/css/syntax.css" >}}
+{{< include type="source" file="themes/after-dark-green/static/css/syntax.css" >}}
 {{< /highlight >}}
 
 Not feeling the colors? No problem. Use the `hugo gen chromastyles` command to {{< external href="https://gohugo.io/content-management/syntax-highlighting/#generate-syntax-highlighter-css" text="generate your own" />}} `syntax.css` stylesheet from the {{< external href="https://help.farbox.com/pygments.html" text="style gallery" />}} and customize it using the general-purpose {{< external href="https://git.habd.as/comfusion/atom-one-chroma" text="Atom One Chroma" />}} syntax theme-roller.

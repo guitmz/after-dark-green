@@ -1,21 +1,25 @@
 baseurl = "https://after-dark.habd.as/" # Controls base URL sitewide
-title = "After Dark" # Homepage title and page title suffix
-paginate = 36 # Number of items to show before paginating
+title = "After Dark Green" # Homepage title and page title suffix
 
 # Controls default theme and theme components
 theme = [
-  "after-dark"
+  "after-dark-green"
 ]
 
 disableLiveReload = false # Optional, set true to disable live reload
 enableRobotsTXT = true # Suggested, enable robots.txt file
 
-[markup.highlight]
-  codeFences = true  # Suggested, highlight fenced code blocks
-  noClasses = false  # Required for custom syntax highlighting
+sectionPagesMenu = "main"
 
-sectionPagesMenu = "main" # Enable menu system for lazy bloggers
-footnoteReturnLinkContents = "↩" # Provides a nicer footnote return link
+[pagination]
+  pagerSize = 36
+
+[markup.highlight]
+  codeFences = true
+  noClasses = false
+
+[markup.goldmark.renderer]
+  unsafe = true
 
 [languages.en]
   locale = "en-US" # Controls site language
@@ -28,7 +32,7 @@ footnoteReturnLinkContents = "↩" # Provides a nicer footnote return link
   home = ["HTML", "RSS", "JSON"]
 
 [params]
-  description = "After Dark is free and open-source software you can use to create a website, blog or app." # Suggested, controls default description meta
+  description = "After Dark Green is a dark Hugo theme with green accents." # Suggested, controls default description meta
   author = "Josh Habdas" # Optional, controls author name display on posts
   hide_author = true # Optional, set true to hide author name on posts
   has_cookies = false # Optional, set true to disable cookie disclaimer
@@ -60,14 +64,7 @@ footnoteReturnLinkContents = "↩" # Provides a nicer footnote return link
   ]
   scriptSrc = [
     "'self'",
-    "'unsafe-inline'",
-    "'unsafe-eval'",
-    "https:",
-    "'sha512-2t0yyNrUdtn9WGIoBVxq5vtoJQYfoDQDbqRPpOb75f1hiL39DGLdJKDrGP60fBhXfrFeKyVhzWJvHvLgln/ElA=='",
-    "'sha512-hno7WeTIciCJSjg/myjyK30HYkrcGCVwo4g4SpUalvrs3r2lS7bPNIQwbCNypKbg7BZ1sA4AsGnk6Gq4NOKpGA=='",
-    "'sha512-ISTAV0GadOIz/NXXHOS&#43;eCM0ysXVVHhQTlvA6LJxz/DeA5yIxm0Vqf5IE&#43;WH0yuuXkayAKtoZkQ326nch5f/fg=='",
-    "'sha512-/uSbYvALRP8DT0ll9zazZRCrY2NZuNudmKGLZF0AjiwYn7xJxM8dGpnaszOca4opMlgpVBgRh5tdAqxQCQ0qrA=='",
-    "'strict-dynamic'"
+    "'sha512-/uSbYvALRP8DT0ll9zazZRCrY2NZuNudmKGLZF0AjiwYn7xJxM8dGpnaszOca4opMlgpVBgRh5tdAqxQCQ0qrA=='"
   ]
 
 [params.seo.webmaster_verifications]

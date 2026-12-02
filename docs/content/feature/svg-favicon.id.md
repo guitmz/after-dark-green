@@ -9,7 +9,7 @@ feature = ["code highlighter", "snippets", "related content"]
 After Dark dikirimkan dengan 169B yang dioptimalkan [^1] SVG favicon tertanam di setiap halaman:
 
 {{< highlight html >}}
-{{< include "themes/after-dark/layouts/partials/head/favicon.html" >}}
+{{< include "themes/after-dark-green/layouts/partials/head/favicon.html" >}}
 {{< /highlight >}}
 
 Favicon adalah segitiga miring berwarna hitam dalam bentuk tepee seperti yang ditunjukkan[^2] di [Bantuan Online](../online-help) [Overview](/). Pusat segitiga menggunakan ruang negatif untuk memberikan ilusi segitiga sama sisi kedua dalam bentuk piramida, atau api terbuka, yang terkandung di dalam.
@@ -64,7 +64,7 @@ Jika file belum ada, salin darii tema default:
 
 ```sh
 $ mkdir -p layouts/partials/head
-$ cp themes/after-dark/layouts/partials/head/favicon.html layouts/partials/head
+$ cp themes/after-dark-green/layouts/partials/head/favicon.html layouts/partials/head
 ```
 
 Jika mengoptimalkan pengalaman platform lakukan dari dalam `favicon.html`:

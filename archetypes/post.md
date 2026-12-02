@@ -25,7 +25,7 @@ If `post.md` does not exist yet, copy it from the After Dark default:
 
 ```sh
 $ cd flying-toasters
-$ cp themes/after-dark/archetypes/post.md archetypes/
+$ cp themes/after-dark-green/archetypes/post.md archetypes/
 ```
 
 Make some changes to `post.md` then use `hugo new` to draft a new post:
@@ -53,17 +53,15 @@ The [Module System](http://localhost:1414/feature/module-system/), for example, 
 
 ![BPG animation example](/bpg/cinemagraph-6.bpg)
 
-If you do not see the above animation, you may install the [Fractal Forest](http://localhost:1414/module/fractal-forest/) module yourself or reinstall After Dark using the [Quick Install](http://localhost:1414/feature/quick-install/) for instant setup.
+The animation requires the [Fractal Forest](http://localhost:1414/module/fractal-forest/) module.
 
 Review the [Online Help](http://localhost:1414/) to learn about other useful features such as the [Section Menus](http://localhost:1414/feature/section-menu) navigational aid, responsive [Post Images](http://localhost:1414/feature/post-images/"), offline [Fuzzy Search](http://localhost:1414/feature/fuzzy-search/) and more.
 
 If online help isn't running, go ahead and start it using the corresponding command from the following cheat sheet within your site directory:
 
 ```sh
-# After Dark scripts
-./themes/after-dark/bin/upgrade # check for updates and upgrade
-./themes/after-dark/bin/help # start online help docs
-./themes/after-dark/bin/install # run the quick installer
+git -C themes/after-dark-green pull --ff-only
+hugo server --source themes/after-dark-green/docs --port 1414
 
 # Hugo commands
 hugo # build site with default settings

@@ -35,11 +35,11 @@
   {{ partial "cookie-disclaimer.html" . }}
   {{ if in .Page.RelPermalink "toxic-swamp" }}
     {{ if eq .Params.slug "toxic-swamp" }}
-      {{ $config_generator := resources.Get "/js/config-generator.js" }}
-      <script src="{{ $config_generator.Permalink }}" integrity="{{ ($config_generator | resources.Fingerprint "sha512").Data.Integrity }}"></script>
+      {{ $config_generator := resources.Get "/js/config-generator.js" | fingerprint }}
+      <script src="{{ $config_generator.RelPermalink }}" integrity="{{ $config_generator.Data.Integrity }}"></script>
     {{ else if in .Page.RelPermalink "configuration" }}
-      {{ $configuration := resources.Get "/js/configuration.js" }}
-      <script src="{{ $configuration.Permalink }}" integrity="{{ ($configuration | resources.Fingerprint "sha512").Data.Integrity }}"></script>
+      {{ $configuration := resources.Get "/js/configuration.js" | fingerprint }}
+      <script src="{{ $configuration.RelPermalink }}" integrity="{{ $configuration.Data.Integrity }}"></script>
     {{ end }}
   {{ end }}
 {{ end }}

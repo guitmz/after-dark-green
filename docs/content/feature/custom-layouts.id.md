@@ -29,7 +29,7 @@ Digabungkan dengan {{< external href="https://gohugo.io/templates/lookup-order/"
 Inilah template yang digunakan untuk menampilkan sebuah halaman di After Dark:
 
 {{< highlight go-html-template >}}
-{{< include "themes/after-dark/layouts/_default/single.html" >}}
+{{< include "themes/after-dark-green/layouts/_default/single.html" >}}
 {{< /highlight >}}
 
 Tidak banyak tentang itu. Sebagian besar kode diwarisi dari template lain, memberikan gambaran yang jelas tentang struktur halaman dan membuat modifikasi yang sepele.
@@ -60,8 +60,8 @@ Jika file belum ada, salinlah dari tema standart:
 
 ```sh
 $ mkdir -p layouts/audiobook
-$ cp themes/after-dark/layouts/_default/list.html layouts/audiobook
-$ cp themes/after-dark/layouts/_default/single.html layouts/audiobook
+$ cp themes/after-dark-green/layouts/_default/list.html layouts/audiobook
+$ cp themes/after-dark-green/layouts/_default/single.html layouts/audiobook
 ```
 
 Menghasilkan struktur pohon`layouts` sebagai berikut:

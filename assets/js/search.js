@@ -1,119 +1,70 @@
-fetchInject([
-  "https://cdn.jsdelivr.net/npm/vue@2.7.14/dist/vue.min.js",
-  "https://cdn.jsdelivr.net/npm/lodash@4.17.21/lodash.min.js",
-  "https://cdn.jsdelivr.net/npm/@fusejs/fuse@7.0.0/dist/fuse.min.js",
-  "https://cdn.jsdelivr.net/npm/mark.js@8.11.1/dist/mark.min.js"
-]).then(() => {
-  (function (window, document, undefined) {
-    'use strict';
+(async () => {
+  const app = document.querySelector('#search-app');
+  const input = app.querySelector('#query');
+  const form = input.form;
+  const status = app.querySelector('#search-status');
+  const results = app.querySelector('#search-results');
+  const readQuery = () => new URLSearchParams(location.search).get('s') || '';
 
-    const getQueryByParam = param => decodeURIComponent(
-      (location.search.split(param + '=')[1] || '').split('&')[0]
-    ).replace(/\+/g, ' ');
+  input.value = readQuery();
+  status.textContent = 'Loading search';
+  input.focus();
 
-    const queryParam = 's';
-    const selectors = {
-      appContainer: '#search-app',
-      resultContainer: '#search-results',
-      searchInput: '#query'
-    };
+  try {
+    if (!app.dataset.index) throw new Error('Missing search index');
+    const response = await fetch(app.dataset.index);
+    if (!response.ok) throw new Error('Search index unavailable');
 
-    const fuseOpts = {
-      shouldSort: true,
-      tokenize: true,
-      matchAllTokens: true,
-      includeScore: true,
-      includeMatches: true,
+    const fuse = new Fuse(await response.json(), {
       keys: [
-        { name: "title", weight: 0.8 },
-        { name: "contents", weight: 0.5 },
-        { name: "tags", weight: 0.3 },
-        { name: "categories", weight: 0.3 }
+        { name: 'title', weight: 0.8 },
+        { name: 'contents', weight: 0.5 },
+        { name: 'tags', weight: 0.3 },
+        { name: 'categories', weight: 0.3 }
       ]
-    };
-
-    const getSearchInput = () => document.querySelector(selectors.searchInput);
-    const focusSearchInput = () => getSearchInput().focus();
-    const searchQuery = getSearchInput().value = getQueryByParam(queryParam);
-
-    const fuse = new Fuse([], fuseOpts);
-    window.fetch('/index.json').then(response => {
-      response.text().then(searchData => {
-        fuse.setCollection(JSON.parse(searchData));
-        searchQuery && search(searchQuery);
-      });
     });
 
-    const getUrl = (query) => {
-      const encodedQuery = encodeURIComponent(query);
-      const url = "{{ .RelPermalink }}";
-      return (encodedQuery)
-        ? `${url}?${queryParam}=${encodedQuery}`
-        : url;
-    };
+    const search = () => {
+      const query = input.value.trim();
+      const matches = query ? fuse.search(query) : [];
+      results.replaceChildren();
+      status.textContent = !query ? '' : matches.length ? `Results for “${query}”` : 'No results';
 
-    let mark = new Mark(
-      document.querySelector(
-        selectors.resultContainer
-      )
-    );
-
-    const app = new Vue({
-      delimiters: ['{', '}'],
-      el: selectors.appContainer,
-      data: {
-        fuse: null,
-        results: [],
-        query: getQueryByParam(queryParam),
-        resultsForSearch: getQueryByParam(queryParam)
-      },
-      mounted () {
-        this.fuse = fuse;
-        window.onpopstate = (evt) => {
-          this.query = evt.state.query;
-        };
-        document.onkeyup = function (evt) {
-          evt.key === 's' && focusSearchInput();
-        }
-        focusSearchInput();
-      },
-      watch: {
-        query () {
-          this.executeSearch();
-          window.history.replaceState(
-            {query: this.query},
-            null,
-            getUrl(this.query)
-          );
-        }
-      },
-      beforeUpdate: function () {
-        mark.unmark();
-      },
-      updated: function () {
-        this.$nextTick(function () {
-          mark = new Mark(
-            document.querySelector(
-              selectors.resultContainer
-            )
-          )
-          mark.mark(this.query.trim());
-        })
-      },
-      methods: {
-        executeSearch: _.debounce(function () {
-          const trimmedQuery = this.query.trim();
-          this.resultsForSearch = trimmedQuery;
-          this.results = (trimmedQuery)
-            ? this.fuse.search(trimmedQuery)
-            : [];
-        }, 250)
+      for (const { item } of matches) {
+        const article = document.createElement('article');
+        const heading = document.createElement('h2');
+        const link = document.createElement('a');
+        const summary = document.createElement('p');
+        link.href = item.url;
+        link.textContent = item.title;
+        summary.textContent = item.summary;
+        heading.append(link);
+        article.append(heading, summary);
+        results.append(article);
       }
-    });
-
-    const search = query => {
-      app.results = fuse.search(query);
+      if (query && typeof Mark === 'function') new Mark(results).mark(query);
     };
 
-  })(window, document);
-});
+    let timer;
+    input.addEventListener('input', () => {
+      const url = new URL(location.href);
+      if (input.value) url.searchParams.set('s', input.value);
+      else url.searchParams.delete('s');
+      history.replaceState(null, '', url);
+      clearTimeout(timer);
+      timer = setTimeout(search, 250);
+    });
+    form.addEventListener('submit', event => {
+      event.preventDefault();
+      clearTimeout(timer);
+      search();
+    });
+    window.addEventListener('popstate', () => {
+      input.value = readQuery();
+      search();
+    });
+    search();
+  } catch {
+    status.textContent = 'Search is unavailable';
+  }
+})();

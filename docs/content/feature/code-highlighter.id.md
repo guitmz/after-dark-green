@@ -33,14 +33,14 @@ Atau gabungkan {{% external href="https://gohugo.io/content-management/syntax-hi
 
 ```html
 {{</* highlight css */>}}
-{{</* include file="themes/after-dark/static/css/syntax.css" */>}}
+{{</* include file="themes/after-dark-green/static/css/syntax.css" */>}}
 {{</* /highlight */>}}
 ```
 
 Untuk melihat CSS yang digunakan untuk menampilkan highlight highlighter yang disorot:
 
 {{< highlight css >}}
-{{< include type="source" file="themes/after-dark/static/css/syntax.css" >}}
+{{< include type="source" file="themes/after-dark-green/static/css/syntax.css" >}}
 {{< /highlight >}}
 
 Tidak menyukai warnanya? Tidak masalah. Gunakan perintah `hugo gen chromastyles` untuk {{< external href="https://gohugo.io/content-management/syntax-highlighting/#generate-syntax-highlighter-css" text="generate your own" />}} `syntax.css` stylesheet dari {{< external href="https://help.farbox.com/pygments.html" text="style gallery" />}} dan menyesuaikannya menggunakan tujuan umum {{< external href="https://git.habd.as/comfusion/atom-one-chroma" text="Atom One Chroma" />}} tema rol sintaks.
