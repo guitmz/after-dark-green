@@ -59,5 +59,9 @@
         {{ partial "modules/toxic-swamp/toolbar.html" dict }}
       {{ end }}
     {{ end }}
+    {{ range slice "js/vendor/baffle.min.js" "js/heading.js" }}
+      {{ $script := resources.Get . | fingerprint }}
+      <script defer src="{{ $script.RelPermalink }}" integrity="{{ $script.Data.Integrity }}"></script>
+    {{ end }}
   </body>
 </html>
