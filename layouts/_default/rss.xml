@@ -9,7 +9,6 @@
       <link>{{ $.Permalink }}</link>
       <url>{{ . }}</url>
     </image>{{ end }}
-    <ttl>1440</ttl>
     <generator>Hugo {{ hugo.Version }}</generator>{{ with .Site.Language.Locale }}
     <language>{{ . }}</language>{{ end }}{{ $author := .Site.Params.author }}{{ if $author }}{{ if reflect.IsMap $author }}
     <managingEditor>{{ $author.email }}{{ with $author.name }} ({{ . }}){{ end }}</managingEditor>
@@ -20,17 +19,25 @@
     <lastBuildDate>{{ dateFormat "Mon, 02 Jan 2006 15:04:05" now.UTC | safeHTML }} UT</lastBuildDate>{{ end }}
     {{ with .OutputFormats.Get "rss" -}}
       {{ printf "<atom:link href=%q rel=\"self\" type=%q />" .Permalink .MediaType | safeHTML }}
-    {{- end }}{{ range .Pages }}
+    {{- end }}
+    {{- $pages := .Pages }}
+    {{- if .IsHome }}
+      {{- $pages = .Site.RegularPages }}
+      {{- with .Site.GetPage "section" "post" }}
+        {{- $pages = .RegularPagesRecursive }}
+      {{- end }}
+    {{- end }}
+    {{- range $pages }}
     <item>
-      <title>{{ .Title }}</title>
+      <title>{{ .Title | htmlEscape | safeHTML }}</title>
       <link>{{ .Permalink }}</link>{{ if not .PublishDate.IsZero }}
       <pubDate>{{ dateFormat "Mon, 02 Jan 2006 15:04:05" .Date.UTC | safeHTML }} UT</pubDate>{{ end }}{{ if ne .Site.Params.hide_author true }}{{ $pageAuthor := .Param "author" | default .Site.Params.author }}{{ if $pageAuthor }}
       <dc:creator>{{ if reflect.IsMap $pageAuthor }}{{ $pageAuthor.email }}{{ with $pageAuthor.name }} ({{ . }}){{ end }}{{ else }}{{ $pageAuthor }}{{ end }}</dc:creator>{{ end }}{{ end }}
       <guid>{{ .Permalink }}</guid>
-      <description>{{ .Summary | plainify }}</description>{{ range .Params.categories }}
+      <description>{{ .Summary | plainify | htmlUnescape | htmlEscape | safeHTML }}</description>{{ range .Params.categories }}
       <category domain="{{ printf "%s%s" ("/categories/" | absURL) (. | urlize ) }}">{{ . | title }}</category>{{ end }}{{ with .Resources.GetMatch "enclosure" }}{{ if .Params.length }}
       <enclosure url="{{ .Permalink }}" length="{{ .Params.length }}" type="{{ .MediaType }}" />{{ end }}{{ end }}
-      <content:encoded>{{ "<![CDATA[" | safeHTML }}{{ .Content | plainify }}{{ "]]>" | safeHTML }}</content:encoded>
+      <content:encoded>{{ .Content | htmlEscape | safeHTML }}</content:encoded>
     </item>{{ end }}
   </channel>
 </rss>

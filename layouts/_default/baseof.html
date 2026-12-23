@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="{{ .Site.Language.Locale | default "en-US" }}">
   <head>
+    {{ printf "<!--\n%s\n-->" (resources.Get "icons/LICENSE").Content | safeHTML }}
     {{ partial "meta/content-security-policy.html" . }}
     <meta name="generator" content="Hugo {{ hugo.Version }}">
     <meta charset="utf-8">
@@ -16,7 +17,6 @@
     {{ end }}
     {{ template "_internal/opengraph.html" . }}
     {{ template "_internal/twitter_cards.html" . }}
-    {{ partial "meta/ogimage-maybe.html" . }}
     {{ partial "meta/telegram-channel-maybe.html" . }}
     {{ if eq .Kind "home" }}
       {{ partial "meta/verifications.html" . }}
@@ -28,6 +28,8 @@
     <script defer src="{{ $lazysizes.RelPermalink }}" integrity="{{ $lazysizes.Data.Integrity }}"></script>
     {{ partial "head/modules.html" . }}
     {{ with .OutputFormats.Get "rss" }}
+      {{ printf "<link rel=\"%s\" type=\"%s\" href=\"%s\" title=\"%s\">" .Rel .MediaType.Type .Permalink $.Site.Title | safeHTML }}
+    {{ else with .Site.Home.OutputFormats.Get "rss" }}
       {{ printf "<link rel=\"%s\" type=\"%s\" href=\"%s\" title=\"%s\">" .Rel .MediaType.Type .Permalink $.Site.Title | safeHTML }}
     {{ end }}
     <link rel="canonical" href="{{ .Permalink }}">
@@ -48,7 +50,6 @@
   {{ $hackcss_mode := .Site.Params.hackcss.mode | default "hack" }}
   {{ $hackcss_palette := .Site.Params.hackcss.palette | default "dark" }}
   <body class="{{ if ne $hackcss_disabled true }}{{ $hackcss_mode }} {{ $hackcss_palette }} main container{{ end }}">
-    {{ partial "components/social.html" . }}
     <header>{{ block "header" . }}{{ end }}</header>
     <main>{{ block "main" . }}{{ end }}</main>
     <footer>{{ block "footer" . }}{{ end }}</footer>
