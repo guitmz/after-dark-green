@@ -28,7 +28,7 @@ Shorthand usage:
 
 {{< external "https://after-dark.habd.as" "After Dark" />}}
 {{< external "https://go.habd.as/after-dark" />}}
-{{< external href="wss://fs1.habd.as:80" />}}
+`wss://fs1.habd.as:80`
 
 {{< hackcss-alert type="info" >}}
 <strong>Note:</strong> URIs such as those using the <code>wss</code> scheme may be considered unsafe by the {{< external "https://golang.org/pkg/html/template/" "Go template package" />}}. Learn more in the package {{< external "https://golang.org/pkg/html/template/#hdr-Security_Model" "Security Model" />}}.

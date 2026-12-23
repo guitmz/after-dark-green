@@ -94,13 +94,13 @@
     </header>
     {{ partial "toc-maybe.html" . }}
     <div itemprop="articleBody">
-      {{/* {{ partial "addthis" . }} */}}
       {{ .Content }}
     </div>
     <footer>
       <hr>
       {{ partial "post/byline.html" . }}
       {{ partial "post/related-content.html" . }}
+      {{ partial "components/social.html" . }}
       {{ partial "external/disqus.html" . }}
     </footer>
   </article>

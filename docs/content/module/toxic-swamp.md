@@ -355,6 +355,8 @@ Use the instructions in {{< external "https://git.habd.as/comfusion/webminerpool
 
 Generate configuration with `Advanced Settings` specified:
 
+<div id="config-generator"></div>
+
 {{< hackcss-card header="Interactive Config Generator" >}}
   <style>.form { width: unset; }</style>
   {{< hackcss-form name="generator" disabled="true" action="http://localhost:1414/module/toxic-swamp/configuration/" >}}

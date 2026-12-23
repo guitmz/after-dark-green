@@ -5,15 +5,16 @@
 {{ $linktarget := .Get "linktarget" }}
 {{ $attr := .Get "attr" }}
 {{ $attrlink := .Get "attrlink" }}
-{{ $alt := .Get "alt" }}
+{{ $alt := .Get "alt" | default (.Get "caption") | default (.Get "title") | default "" }}
 {{ $title := .Get "title" }}
 {{ $class := .Get "class" }}
 <figure{{ with $class }} class="{{ . }}"{{ end }}>
   {{ with $link }}<a href="{{ . }}"{{ if $linktarget }} target="{{ $linktarget }}"{{ end }}{{ if eq $linktarget "_blank" }} rel="external noopener noreferrer"{{ end }}>{{ end }}
     {{ if $lqipsrc }}
-      <img class="lazyload blur-up" src="{{ $lqipsrc }}" data-src="{{ $src }}" {{ if or $alt $caption }}alt="{{ with $alt }}{{ . }}{{ else }}{{ $caption }}{{ end }}"{{ end }} />
+      <img class="lazyload blur-up figure-lqip" src="{{ $lqipsrc }}" data-src="{{ $src }}" alt="{{ $alt }}" />
+      <noscript><style>.figure-lqip { display: none; }</style><img src="{{ $src }}" loading="lazy" alt="{{ $alt }}" /></noscript>
     {{ else }}
-      <img class="lazyload" data-src="{{ $src }}" {{ if or $alt $caption }}alt="{{ with $alt }}{{ . }}{{ else }}{{ $caption }}{{ end }}"{{ end }} />
+      <img src="{{ $src }}" loading="lazy" alt="{{ $alt }}" />
     {{ end }}
   {{ if $link }}</a>{{ end }}
   {{ if or (or $title $caption) $attr }}

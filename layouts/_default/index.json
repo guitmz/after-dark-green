@@ -1,7 +1,7 @@
 {{- $scratch := newScratch -}}
 {{- $scratch.Add "index" slice -}}
 {{- range .Site.RegularPages -}}
-  {{- if ne .Params.noindex true -}}
+  {{- if not (partial "meta/noindex.html" .) -}}
     {{- $scratch.Add "index" (dict "title" .Title "tags" .Params.tags "categories" .Params.categories "contents" .Plain "url" .RelPermalink "summary" (.Summary | plainify | htmlUnescape)) -}}
   {{- end -}}
 {{- end -}}

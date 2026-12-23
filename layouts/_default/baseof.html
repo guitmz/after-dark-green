@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="{{ .Site.Language.Locale | default "en-US" }}">
   <head>
+    {{ printf "<!--\n%s\n-->" (resources.Get "icons/LICENSE").Content | safeHTML }}
     {{ partial "meta/content-security-policy.html" . }}
     <meta name="generator" content="Hugo {{ hugo.Version }}">
     <meta charset="utf-8">
@@ -8,15 +9,11 @@
     <title>{{ block "title" . }}{{ .Title }} | {{ .Site.Title }}{{ end }}</title>
     <meta name="description" content="{{ with .Description }}{{ . }}{{ else }}{{ if .IsPage }}{{ .Summary }}{{ else }}{{ with .Site.Params.description }}{{ . }}{{ end }}{{ end }}{{ end }}">
     <meta name="keywords" content="{{ if .Keywords }}{{ delimit .Keywords ", " }}{{ else if and .IsPage .Params.tags }}{{ delimit .Params.tags ", " }}{{ else }}{{ range $term, $val := .Site.Taxonomies.categories }}{{ lower (humanize $term) }}, {{ end }}{{ end }}">
-    {{ $default_noindex_kinds := slice "section" "taxonomy" "taxonomyTerm" }}
-    {{ $noindex_kinds := .Site.Params.noindex_kinds | default $default_noindex_kinds }}
-    {{ $is_noindex_true := and (isset .Params "noindex") .Params.noindex }}
-    {{ if or (in $noindex_kinds .Kind) ($is_noindex_true) }}
+    {{ if partial "meta/noindex.html" . }}
       <meta name="robots" content="noindex">
     {{ end }}
     {{ template "_internal/opengraph.html" . }}
     {{ template "_internal/twitter_cards.html" . }}
-    {{ partial "meta/ogimage-maybe.html" . }}
     {{ partial "meta/telegram-channel-maybe.html" . }}
     {{ if eq .Kind "home" }}
       {{ partial "meta/verifications.html" . }}
@@ -29,8 +26,10 @@
     {{ partial "head/modules.html" . }}
     {{ with .OutputFormats.Get "rss" }}
       {{ printf "<link rel=\"%s\" type=\"%s\" href=\"%s\" title=\"%s\">" .Rel .MediaType.Type .Permalink $.Site.Title | safeHTML }}
+    {{ else with .Site.Home.OutputFormats.Get "rss" }}
+      {{ printf "<link rel=\"%s\" type=\"%s\" href=\"%s\" title=\"%s\">" .Rel .MediaType.Type .Permalink $.Site.Title | safeHTML }}
     {{ end }}
-    <link rel="canonical" href="{{ .Permalink }}">
+    <link rel="canonical" href="{{ block "canonical" . }}{{ .Permalink }}{{ end }}">
     {{ if (isset .Params "prev") }}
       <link rel="prev" href="{{ .Params.prev }}">
     {{ end }}
@@ -48,7 +47,6 @@
   {{ $hackcss_mode := .Site.Params.hackcss.mode | default "hack" }}
   {{ $hackcss_palette := .Site.Params.hackcss.palette | default "dark" }}
   <body class="{{ if ne $hackcss_disabled true }}{{ $hackcss_mode }} {{ $hackcss_palette }} main container{{ end }}">
-    {{ partial "components/social.html" . }}
     <header>{{ block "header" . }}{{ end }}</header>
     <main>{{ block "main" . }}{{ end }}</main>
     <footer>{{ block "footer" . }}{{ end }}</footer>

@@ -19,6 +19,9 @@ test('search finds a docs page under the site path', async () => {
     });
 
     const html = readFileSync(join(output, 'search/index.html'), 'utf8');
+    const tagPage = readFileSync(join(output, 'tags/graphics/index.html'), 'utf8');
+    assert.match(tagPage, /href="\/blog\/feature\/custom-layouts\/?"/);
+    assert.doesNotMatch(tagPage, /href="\.\.\/custom-layouts"/);
     const [, index] = html.match(/data-index="([^"]+)"/);
     assert.equal(index, '/blog/index.json');
     const [, fusePath] = html.match(/src="([^"]*\/fuse\.min\.[^"]+\.js)"/);

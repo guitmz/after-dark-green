@@ -8,7 +8,7 @@ feature = ["code highlighter", "snippets", "related content"]
 
 After Dark menyediakan {{< external text="Open Graph Protocol" href="http://opengraphprotocol.org" />}} dan {{< external href="https://developer.twitter.com/en/docs/tweets/optimize-with-cards" text="Twitter Cards" />}} metadata di halaman untuk mencapai kartu berbagi yang banyak:
 
-![Open Graph sharing card screenshot](/images/instant-view-fs8.png "Contoh kartu berbagi Open Graph yang dihasilkan oleh by After Dark")
+![Open Graph sharing card screenshot](/images/feature-instant-view-fs8.png "Contoh kartu berbagi Open Graph yang dihasilkan oleh by After Dark")
 
 Menyesuaikan`author` di {{< external href="https://gohugo.io/getting-started/configuration/" text="Site Configuration" />}} untuk menentukan nama yang ditampilkan, jika ada:
 

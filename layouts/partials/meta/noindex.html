@@ -1,0 +1,2 @@
+{{- $kinds := .Site.Params.noindex_kinds | default (slice "section" "taxonomy" "term") -}}
+{{- return (or .Params.noindex (in $kinds .Kind) (and (eq .Kind "term") (in $kinds "taxonomyTerm"))) -}}

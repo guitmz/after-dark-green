@@ -49,6 +49,7 @@ sectionPagesMenu = "main"
     "'self'",
     "blob:"
   ]
+  fontSrc = ["'self'", "data:"]
   connectSrc = [
     "'self'",
     "wss:",

@@ -1,0 +1,2 @@
+{{- $icon := resources.Get (printf "icons/%s.svg" .) -}}
+{{- $icon.Content | replaceRE "^<svg" `<svg class="inline-icon" aria-hidden="true" focusable="false"` | safeHTML -}}
