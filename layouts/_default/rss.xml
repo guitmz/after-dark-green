@@ -31,7 +31,7 @@
     <item>
       <title>{{ .Title | htmlEscape | safeHTML }}</title>
       <link>{{ .Permalink }}</link>{{ if not .PublishDate.IsZero }}
-      <pubDate>{{ dateFormat "Mon, 02 Jan 2006 15:04:05" .Date.UTC | safeHTML }} UT</pubDate>{{ end }}{{ if ne .Site.Params.hide_author true }}{{ $pageAuthor := .Param "author" | default .Site.Params.author }}{{ if $pageAuthor }}
+      <pubDate>{{ dateFormat "Mon, 02 Jan 2006 15:04:05" .PublishDate.UTC | safeHTML }} UT</pubDate>{{ end }}{{ if ne .Site.Params.hide_author true }}{{ $pageAuthor := .Param "author" | default .Site.Params.author }}{{ if $pageAuthor }}
       <dc:creator>{{ if reflect.IsMap $pageAuthor }}{{ $pageAuthor.email }}{{ with $pageAuthor.name }} ({{ . }}){{ end }}{{ else }}{{ $pageAuthor }}{{ end }}</dc:creator>{{ end }}{{ end }}
       <guid>{{ .Permalink }}</guid>
       <description>{{ .Summary | plainify | htmlUnescape | htmlEscape | safeHTML }}</description>{{ range .Params.categories }}

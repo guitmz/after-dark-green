@@ -9,10 +9,7 @@
     <title>{{ block "title" . }}{{ .Title }} | {{ .Site.Title }}{{ end }}</title>
     <meta name="description" content="{{ with .Description }}{{ . }}{{ else }}{{ if .IsPage }}{{ .Summary }}{{ else }}{{ with .Site.Params.description }}{{ . }}{{ end }}{{ end }}{{ end }}">
     <meta name="keywords" content="{{ if .Keywords }}{{ delimit .Keywords ", " }}{{ else if and .IsPage .Params.tags }}{{ delimit .Params.tags ", " }}{{ else }}{{ range $term, $val := .Site.Taxonomies.categories }}{{ lower (humanize $term) }}, {{ end }}{{ end }}">
-    {{ $default_noindex_kinds := slice "section" "taxonomy" "taxonomyTerm" }}
-    {{ $noindex_kinds := .Site.Params.noindex_kinds | default $default_noindex_kinds }}
-    {{ $is_noindex_true := and (isset .Params "noindex") .Params.noindex }}
-    {{ if or (in $noindex_kinds .Kind) ($is_noindex_true) }}
+    {{ if partial "meta/noindex.html" . }}
       <meta name="robots" content="noindex">
     {{ end }}
     {{ template "_internal/opengraph.html" . }}
@@ -32,7 +29,7 @@
     {{ else with .Site.Home.OutputFormats.Get "rss" }}
       {{ printf "<link rel=\"%s\" type=\"%s\" href=\"%s\" title=\"%s\">" .Rel .MediaType.Type .Permalink $.Site.Title | safeHTML }}
     {{ end }}
-    <link rel="canonical" href="{{ .Permalink }}">
+    <link rel="canonical" href="{{ block "canonical" . }}{{ .Permalink }}{{ end }}">
     {{ if (isset .Params "prev") }}
       <link rel="prev" href="{{ .Params.prev }}">
     {{ end }}

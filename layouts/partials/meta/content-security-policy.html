@@ -37,5 +37,5 @@
       {{ else }} 'none'{{ end }};">
   {{ end }}
 {{ else if not $is_disabled }}
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self' https: 'unsafe-inline' 'unsafe-eval'; worker-src 'self' blob:; connect-src 'self' https://cdn.jsdelivr.net wss: data:; font-src 'self' https: data:; img-src 'self' https: data:; object-src 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self' https:; script-src 'self'{{ with .Site.Params.disqusshortname }} https://{{ . }}.disqus.com https://*.disquscdn.com https://disqus.com{{ end }}; style-src 'self' https: 'unsafe-inline'; worker-src 'self' blob:; connect-src 'self' https: wss: data:; font-src 'self' https: data:; img-src 'self' https: data:; object-src 'none'; base-uri 'self';">
 {{ end }}

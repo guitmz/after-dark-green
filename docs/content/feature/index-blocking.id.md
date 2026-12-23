@@ -22,7 +22,12 @@ Sesuaikan pemblokiran indeks per-halaman menggunakan `noindex` {{< external href
 noindex = true # set false atau hapus untuk mmebuka blokir
 ```
 
-Blok semua bagian menggunakan file`_index.md` dengan pengaturan seperti diatas:
+Blok semua bagian menggunakan pengaturan `cascade` pada front matter file `_index.md`:
+
+```toml
+[cascade]
+  noindex = true
+```
 
 ```
 ├── content
@@ -45,7 +50,7 @@ Sesuaikan defaults menggunakan pengaturan `noindex_kinds` dari {{< external href
 [params]
   noindex_kinds = [
     "taxonomy",
-    "taxonomyTerm"
+    "term"
   ] # crawl "section" pages
 ```
 

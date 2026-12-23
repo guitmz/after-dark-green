@@ -1,4 +1,5 @@
 <head>
+  {{ partial "meta/content-security-policy.html" . }}
   <meta name="generator" content="Hugo {{ hugo.Version }}">
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -77,6 +78,9 @@
     a {
       color: rgba(255,255,255,0.75);
       text-decoration: none;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html, body { animation: none; }
     }
   </style>
 </head>

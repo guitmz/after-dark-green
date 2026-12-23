@@ -10,7 +10,7 @@ features = ["code highlighter", "related content", "snippets"]
 
 After Dark helps you secure your site using Content Security Policy (CSP). Basic CSP is enabled by default and [Advanced Configurations]({{< relref "#advanced-configuration" >}}) are also possible.
 
-Basic CSP offers minimal protection but is still helpful as it keeps resources from accidentally being loaded over `http`. In addition, Basic CSP automatically blocks all Flash and Silverlight objects before they have a chance to load.
+Basic CSP allows local scripts and the configured Disqus script hosts, blocks inline JavaScript and dynamic code evaluation, and allows HTTPS resources such as images and styles. Embedded objects are blocked. To load other external scripts, configure their specific origins using the advanced settings below.
 
 ## Basic Configuration
 

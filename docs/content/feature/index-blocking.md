@@ -22,7 +22,12 @@ Adjust index blocking per-page using `noindex` {{< external href="https://gohugo
 noindex = true # set false or remove to unblock
 ```
 
-Block entire sections using an `_index.md` file with the above setting:
+Block entire sections using a `cascade` setting in the section’s `_index.md` front matter:
+
+```toml
+[cascade]
+  noindex = true
+```
 
 ```
 ├── content
@@ -45,7 +50,7 @@ Adjust defaults using the `noindex_kinds` setting from {{< external href="https:
 [params]
   noindex_kinds = [
     "taxonomy",
-    "taxonomyTerm"
+    "term"
   ] # crawl "section" pages
 ```
 

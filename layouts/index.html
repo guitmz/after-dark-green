@@ -1,6 +1,9 @@
 {{ define "title" -}}
   {{ .Site.Title }}
 {{- end }}
+{{ define "canonical" -}}
+  {{ (.Paginate (where .Site.RegularPages "Type" "post")).URL | absURL }}
+{{- end }}
 {{ define "header" }}
   {{ partial "masthead.html" . }}
 {{ end }}

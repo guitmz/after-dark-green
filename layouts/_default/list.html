@@ -1,3 +1,10 @@
+{{ define "canonical" -}}
+  {{ if .IsHome -}}
+    {{ (.Paginate (where .Site.RegularPages "Type" "post")).URL | absURL }}
+  {{- else -}}
+    {{ .Paginator.URL | absURL }}
+  {{- end }}
+{{- end }}
 {{ define "header" }}
   {{ partial "masthead.html" . }}
 {{ end }}

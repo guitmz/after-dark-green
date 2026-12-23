@@ -11,7 +11,22 @@
     <blockquote itemprop="headline">{{ .Description }}</blockquote>
   {{ end }}
   <div itemprop="description">
-    {{ .Summary }}
+    {{ $summary := .Summary }}
+    {{ $base := .RelPermalink }}
+    {{ if not (hasSuffix $base "/") }}{{ $base = path.Dir $base }}{{ end }}
+    {{ range findRESubmatch `([[:space:]](?:href|src|data-src)=")(.*?)(")` $summary }}
+      {{ $url := index . 2 }}
+      {{ if and $url (not (hasPrefix $url "/")) (not (findRE `^[A-Za-z][A-Za-z0-9+.-]*:` $url)) }}
+        {{ $path := replaceRE `[?#].*$` "" $url }}
+        {{ $target := $.RelPermalink }}
+        {{ with $path }}
+          {{ $target = path.Join $base . }}
+          {{ if and (hasSuffix . "/") (not (hasSuffix $target "/")) }}{{ $target = printf "%s/" $target }}{{ end }}
+        {{ end }}
+        {{ $summary = replace $summary (index . 0) (printf `%s%s%s%s` (index . 1) $target (strings.TrimPrefix $path $url) (index . 3)) }}
+      {{ end }}
+    {{ end }}
+    {{ $summary | safeHTML }}
   </div>
   {{ if .Truncated }}
     <nav class="readmore"><p>
